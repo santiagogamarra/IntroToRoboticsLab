@@ -4,12 +4,12 @@
 
 ## Wiring
 
-The Epson RC700 executes the SPEL+ program. The PC project is configured to connect to the controller over USB. The Weintek panel is designed to exchange game commands and status with the controller using Modbus TCP over Ethernet.
+The Epson RC700 executes the SPEL+ program. The PC project is configured to connect to the controller over USB. The physical Weintek panel was tested with the controller over Modbus TCP on Ethernet. The team confirmed piece placement, Collect Pieces, and End Session.
 
 ```mermaid
 flowchart TD
     PC["PC · Epson RC+ GUI"] <-->|"USB"| RC["Epson RC700"]
-    HMI["Weintek MT8072iP"] -.->|"Modbus TCP over Ethernet (planned)"| RC
+    HMI["Weintek MT8072iP"] <-->|"Modbus TCP over Ethernet"| RC
     PSU["24 V DC supply"] --> HMI
     RC -->|"Robot connection"| ARM["Epson robot"]
     RC -->|"Digital output 8"| VAC["Vacuum actuation"]
@@ -19,7 +19,7 @@ flowchart TD
 | --- | --- | --- |
 | PC ↔ RC700 | Epson RC+ programming and desktop GUI | USB selected in the saved Epson project |
 | RC700 ↔ robot | Motion control through the robot connection | Record the arm model from its nameplate |
-| HMI ↔ RC700 | Game commands and status over Ethernet. HMI is the Modbus TCP client and the RC700 is the server, configured for port 502 in the integration design. | Confirm the live controller connection and test both command and status exchange |
+| HMI ↔ RC700 | Game commands and status over Ethernet. HMI is the Modbus TCP client and the RC700 is the server, using port 1502 and station 1 in the documented lab configuration. | Tested with the physical HMI and RC700 |
 | DC supply → HMI | Nominal 24 V DC panel power | Manufacturer specification. Record the terminals used in the lab. [Weintek specifications](https://www.weintek.com/Product/Model/MT8072iP) |
 | RC700 digital output 8 → vacuum actuation | `On 8` commands suction and `Off 8` commands release | Confirm the physical connector and pin, output common, actuator model and any interface used |
 
@@ -29,11 +29,14 @@ The diagram shows functional connections. For the as-built wiring, add a labeled
 
 ## HMI — Weintek MT8072iP
 
-The EasyBuilder Pro project `TicTacToe_HMI.emtp` defines the touchscreen layout. It provides row and column selection, move confirmation, game mode selection, Collect and End. The display shows the 3 × 3 board, active player, result, and remaining pieces.
+The EasyBuilder Pro project defines the touchscreen layout. It provides row and column selection, move confirmation, game mode selection, Collect and End. The display shows the 3 × 3 board, active player, result, and remaining pieces.
 
-The Modbus design sends commands and a heartbeat from the HMI. The RC700 returns the board state, game status, and a response indicating whether each request was accepted and completed.
+- [Editable EasyBuilder Pro project (.emtp)](Weintek%20HMI%20Project/TicTacToe_HMI.emtp)
+- [Compiled Weintek HMI application (.exob)](Weintek%20HMI%20Project/TicTacToe_HMI.exob)
 
-| Data | EasyBuilder Pro addresses in the proposed map |
+The HMI sends commands and a heartbeat over Modbus TCP. The RC700 returns the board state, game status, and a response indicating whether each request was accepted and completed.
+
+| Data | EasyBuilder Pro addresses |
 | --- | --- |
 | HMI requests and heartbeat | Remote `4x32` and `4x33` |
 | RC700 acknowledgement and completion | Remote `3x36`–`3x39` |
@@ -41,7 +44,7 @@ The Modbus design sends commands and a heartbeat from the HMI. The RC700 returns
 
 ![Weintek touchscreen layout running in EasyBuilder Pro offline simulation with a No Communication status](Weintek_HMI_Offline_Preview.webp)
 
-*EasyBuilder Pro simulation of the HMI layout. The remaining integration check is to verify a move request and the corresponding board update across the physical HMI–RC700 Ethernet link.*
+*Early offline preview of the screen layout in EasyBuilder Pro. The physical panel and RC700 were subsequently tested together in the lab.*
 
 ## GUI — Epson RC+ GUI Builder
 

@@ -6,7 +6,7 @@
 
 | Check | Evidence and outcome |
 | --- | --- |
-| Virtual pick-and-place | The [RC+ recording](../Simulation/Epson_RC_Pick_and_Place.mp4) shows the arm operating between the trays and board in the virtual cell. |
+| Virtual pick-and-place | The [RC+ recording](../Videos/Epson_RC_Pick_and_Place.mp4) shows the arm operating between the trays and board in the virtual cell. |
 | Desktop GUI logic | An X appears in the centre after a move. A repeat request for that square is rejected. [GUI screenshot](../EE/Epson_GUI_Logic_Test.webp) |
 | Modbus link with the controller | During commissioning the controller returned the expected signature **12345** and protocol version **100**. A changing heartbeat confirmed incoming HMI communication. |
 | Physical setup check | After updating the Local definitions, the target check passed for the board and source points, including P103. |

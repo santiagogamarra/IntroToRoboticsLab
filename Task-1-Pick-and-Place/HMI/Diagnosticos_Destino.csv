@@ -1,0 +1,30 @@
+Base;+Indice;Expresion_SPEL
+103;0,1,2;Infeed_Token /1 +Z(50 + (Tokens * TokenHeight))
+106;0,1,2;Infeed_Token /1 +Z(Tokens * TokenHeight)
+109;0,1,2;Infeed_Token /1 +X(-1) +Z(60 + (Tokens * TokenHeight))
+403;0,1,2;Infeed_Block +Z(50 + (Blocks * BlockHeight))
+406;0,1,2;Infeed_Block +Z(Blocks * BlockHeight)
+409;0,1,2;Infeed_Block +X(-1) +Y(1) +Z(60 + (Blocks * BlockHeight))
+203;0,1,2;Align_Token /2 +Z(20)
+206;0,1,2;Align_Token /2
+209;0,1,2;Align_Token /2 -Y(5)
+212;0,1,2;Align_Token /2 -Y(5) +Z(5)
+215;0,1,2;Align_Token /2 +Z(5)
+218;0,1,2;Align_Token
+221;0,1,2;Align_Token /2 +Z(20)
+503;0,1,2;Align_Block +Z(20)
+506;0,1,2;Align_Block
+509;0,1,2;Align_Block +Y(-5)
+512;0,1,2;Align_Block +Y(-5) +Z(5)
+515;0,1,2;Align_Block +Z(2) +Y(-1)
+518;0,1,2;Align_Block -X(6.5) +Y(-1)
+521;0,1,2;Align_Block -X(6.5) +Y(-1) +Z(5)
+524;0,1,2;Align_Block +Z(5)
+527;0,1,2;Align_Block
+530;0,1,2;Align_Block +Z(20)
+303;0,1,2;Tray_Token +X(-.05 * Tokens) +Y(-30. * Tokens) +Z(20)
+306;0,1,2;Tray_Token +X(-.05 * Tokens) +Y(-30. * Tokens) -Z(4)
+309;0,1,2;Tray_Token +X(-.05 * Tokens) +Y(-30. * Tokens) +Z(50)
+603;0,1,2;Tray_Block +X(-.05 * Blocks) +Y(-30. * Blocks) +Z(20)
+606;0,1,2;Tray_Block +X(-.05 * Blocks) +Y(-30. * Blocks)
+609;0,1,2;Tray_Block +X(-.05 * Blocks) +Y(-30. * Blocks) +Z(50)

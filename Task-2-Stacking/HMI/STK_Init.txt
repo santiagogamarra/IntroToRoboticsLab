@@ -1,0 +1,10 @@
+// EasyBuilder Pro: STK_Init. Execute ONCE at HMI startup, never periodically.
+macro_command main()
+unsigned short zero[31] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}
+unsigned short bridge[6] = {12000,0,10,0,0,0}
+bool off[4] = {false,false,false,false}
+SetData(zero[0], "Local HMI", LW, 130, 31)
+SetData(bridge[0], "Local HMI", LW, 150, 6)
+SetData(off[0], "Local HMI", LB, 101, 4)
+SetData(off[0], "Local HMI", LB, 110, 4)
+end macro_command

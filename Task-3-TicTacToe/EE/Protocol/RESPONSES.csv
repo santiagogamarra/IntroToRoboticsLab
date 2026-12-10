@@ -1,0 +1,23 @@
+﻿Code,Where,Meaning
+1,ACK,Accepted; wait for DONE_FRAME
+2,DONE,Completed successfully
+10,ACK,Heartbeat unavailable; rejected
+11,ACK,Another request is pending; rejected
+12,ACK,No ready session or action unavailable; rejected
+13,ACK,Invalid command/frame; rejected
+14,ACK,Session start blocked; rejected
+15,ACK,Physical start disabled in TTT_MB_Test
+16,ACK,"Fault, emergency stop, or paused task; rejected"
+17,ACK,Sequence reused with a changed payload; rejected
+18,ACK,Held frame synchronized without execution; not a new action
+101,DONE,Coordinates out of range
+102,ACK/DONE,Cell occupied
+103,ACK/DONE,Game already ended
+104,DONE,No pieces left
+105,DONE,Invalid game command
+106,ACK/DONE,Collect before End
+200,DONE,Controller/session fault; inspect in RC+
+201,DONE,Start did not reach Ready; check standby/points in RC+
+202,DONE,Session ended unexpectedly
+900,HMI_LOCAL,Write result uncertain; pending frame retained; no automatic retransmission
+901,HMI_LOCAL,Local queued press discarded because permission/network changed

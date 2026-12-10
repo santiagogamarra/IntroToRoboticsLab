@@ -1,5 +1,5 @@
-# Stacking · Robot videos
+# Stacking · Videos
 
 [Task 2 overview](../README.md)
 
-Use this folder for recordings of the physical robot stacking blocks and tokens in alternating order.
+This folder is for real robot footage, Epson RC+ simulation recordings and HMI demonstrations of the Stacking cycle.

@@ -1,6 +1,6 @@
 # Task 3 · Robotic Tic-Tac-Toe
 
-[All tasks](../README.md) · [Robot videos](Videos/README.md) · [Simulation](Simulation/README.md) · [HMI demos](HMI-Demos/README.md) · [EE](EE/README.md) · [ME](ME/README.md) · [Validation](Results/README.md)
+[All tasks](../README.md) · [Videos](Videos/README.md) · [EE](EE/README.md) · [ME](ME/README.md) · [Validation](Results/README.md)
 
 Two players select squares on a **3 × 3 board**. The Epson robot places a block for X or a round token for O. The controller validates the move, executes one pick-and-place cycle, updates the board and checks for a win or draw. **Collect Pieces** returns all played pieces to their original positions. **End Session** closes an empty session.
 
@@ -10,7 +10,7 @@ Two players select squares on a **3 × 3 board**. The Epson robot places a block
 
 | Area | Contents |
 | --- | --- |
-| [Simulation](Simulation/README.md) | Epson RC+ video of the virtual workcell and the pick-and-place sequence, plus the archived simulation project |
+| [Videos](Videos/README.md) | Epson RC+ recording of the virtual workcell and the pick-and-place sequence, plus the archived simulation project |
 | [EE · Wiring, HMI and GUI](EE/README.md) | Project schematic, station sheets, EasyBuilder projects, GUI, register map and Epson source snapshot |
 | [ME · Mechanical design](ME/README.md) | 3D-printed board, fixtures, suction tool, pieces, workcell models and drawing |
 | [Results and recovery](Results/README.md) | Confirmed hardware checks, errors resolved and controller data needed to restore the setup |

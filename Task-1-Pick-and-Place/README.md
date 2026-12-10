@@ -1,6 +1,6 @@
 # Task 1 · Pick and Place
 
-[All tasks](../README.md) · [Robot videos](Videos/README.md)  · [HMI](HMI/README.md)
+[All tasks](../README.md) · [Videos](Videos/README.md) · [HMI](HMI/)
 
 The Epson robot transfers **three tokens followed by three blocks**. Each piece goes from the infeed to the alignment fixture, where it is released and picked again, then to its assigned tray slot. The controller counts a piece after the transfer to the tray.
 
@@ -35,8 +35,9 @@ In revision 3, an ordinary start checks the taught retract target and the curren
 
 The Pick and Place screen was adapted from the team's Stacking layout. Its controller service uses signature **16421**, version **210**, and a separate range of commands and heartbeat values. The screen provides Start/Resume, Pause, Stop and Reset, with independent token and block counts.
 
+- [Editable EasyBuilder Pro project](HMI/PickAndPlace_HMI.emtp) and [compiled Weintek application](HMI/PickAndPlace_HMI.exob)
 - [Modbus register map](HMI/Mapa_Modbus.csv)
 - [HMI initialization macro](HMI/PP_Init.txt) and [200 ms communication macro](HMI/PP_Cycle_200ms.txt)
 - [Controller target diagnostics](HMI/Diagnosticos_Destino.csv)
 
-The HMI folder contains the adaptation source for revision 2. The separately saved native Pick and Place panel project and a recording for the exact revision 3 pairing are pending. After switching tasks, load the matching compiled panel application and use the logic mode to verify the project signature and HMI commands before a physical run.
+The HMI folder includes the revision 2 adaptation source and the saved panel files. A recording of the exact revision 3 pairing is pending. After switching tasks, load the matching compiled panel application and use the logic mode to verify the project signature and HMI commands before a physical run.

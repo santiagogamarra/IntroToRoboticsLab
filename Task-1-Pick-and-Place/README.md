@@ -1,6 +1,6 @@
 # Task 1 · Pick and Place
 
-[All tasks](../README.md) · [Robot videos](Videos/README.md) · [Simulation](Simulation/README.md) · [HMI demos](HMI-Demos/README.md)
+[All tasks](../README.md) · [Robot videos](Videos/README.md)  · [HMI demos](HMI-Demos/README.md)
 
 The Epson robot transfers **three tokens followed by three blocks**. Each piece goes from the infeed to the alignment fixture, where it is released and picked again, then to its assigned tray slot. The controller counts a piece after the transfer to the tray.
 

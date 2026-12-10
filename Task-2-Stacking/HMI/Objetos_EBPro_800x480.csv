@@ -1,0 +1,22 @@
+﻿Objeto;Tipo;Local_HMI;Permiso_ON;X;Y;Ancho;Alto
+Start/Resume;Set Bit, Set ON;LB101;LB110;16;300;176;72
+Pause;Set Bit, Set ON;LB102;LB111;208;300;176;72
+Stop;Set Bit, Set ON;LB103;LB112;400;300;176;72
+Reset (abrir popup);Function Key Open Window 11;--;LB113;592;300;176;72
+Confirmar Reset (popup);Set Bit, Set ON;LB104;LB113;420;280;180;64
+Estado;Word Lamp unsigned16;LW160;--;16;60;768;56
+Enlace;Word Lamp unsigned16;LW130;--;600;14;184;32
+Bloques;Numeric Display unsigned16;LW139;--;32;160;120;48
+Tokens;Numeric Display unsigned16;LW138;--;296;160;120;48
+Tiempo s;Numeric Display unsigned16, decimal1;LW145;--;560;160;180;48
+Pares del ciclo;Numeric Display unsigned16;LW146;--;120;238;64;32
+Stock inicial pares;Numeric Display unsigned16;LW142;--;320;238;64;32
+Etapa;Word Lamp unsigned16;LW144;--;440;234;344;40
+Resultado;Word Lamp unsigned16;LW136;--;16;394;440;36
+Error Epson;Numeric Display unsigned16;LW140;--;560;394;80;36
+Chequeo;Numeric Display unsigned16;LW147;--;704;394;80;36
+Modo (diagnostico);Word Lamp unsigned16;LW141;--;16;14;204;32
+Diagnostico enlace;Numeric Display unsigned16;LW154;--;32;440;64;28
+Error Get/SetDataEx;Numeric Display unsigned16;LW156;--;216;440;64;28
+Diagnostico orden;Numeric Display unsigned16;LW159;--;416;440;64;28
+Paquete pendiente (diagnostico);Numeric Display unsigned16;LW131;--;600;440;80;28

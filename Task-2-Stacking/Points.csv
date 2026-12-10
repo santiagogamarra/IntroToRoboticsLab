@@ -1,0 +1,7 @@
+Point,Label,Local,X_mm,Y_mm,Z_mm,U_deg,V_deg,W_deg
+P1,Infeed_Token,1,45.593,25.85,6.3,0,0,180
+P2,Infeed_Block,1,19.284,24.15,6.3,0,0,180
+P6,Tray_Block,1,14.435,160,-3,0,0,180
+P7,Retract_Safe,0,411.185,23.174,120,0,0,180
+P8,Stack_Token_1,1,14.435,160,3,0,0,180
+P9,Stack_Block_1,1,14.435,160,-3,0,0,180

@@ -1,0 +1,169 @@
+// STK_Cycle: ONE periodic instance, 200 ms, active on every page.
+// Device: Epson_STK; standard MODBUS TCP/IP, ONE-based, port 1502.
+// Only this macro writes to the network. Button objects write LOCAL bits.
+macro_command main()
+bool key[4] = {false,false,false,false}
+bool enable[4] = {false,false,false,false}
+bool off = false
+unsigned short data[16] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}
+unsigned short bridge[6] = {0,0,0,0,0,0}
+unsigned short pending = 0
+unsigned short oldLink = 0
+unsigned short link = 0
+unsigned short state = 0
+unsigned short viewState = 0
+unsigned short action = 0
+unsigned short lastPacket = 0
+unsigned short seq = 0
+unsigned short packet = 0
+unsigned short err = 0
+unsigned short ioError = 0
+unsigned short commandDiag = 0
+short i = 0
+
+GetData(key[0], "Local HMI", LB, 101, 4)
+// Only clear bits observed ON, so a later press on an OFF bit is not erased.
+for i = 0 to 3
+    if key[i] then
+        SetData(off, "Local HMI", LB, 101 + i, 1)
+    end if
+next i
+GetData(oldLink, "Local HMI", LW, 130, 1)
+GetData(pending, "Local HMI", LW, 131, 1)
+GetData(bridge[0], "Local HMI", LW, 150, 6)
+GetData(commandDiag, "Local HMI", LW, 159, 1)
+bridge[4] = 0
+
+// ONE block read; no revision re-read that could reject a valid snapshot.
+GetDataEx(data[0], "Epson_STK", 3x, 32, 16)
+GetError(err)
+ioError = err
+if err <> 0 then
+    bridge[4] = 1
+else
+    if data[0] <> 24522 or data[1] <> 100 then
+        bridge[4] = 2
+    else
+        bridge[0] = bridge[0] + 1
+        if bridge[0] < 12001 or bridge[0] > 12999 then
+            bridge[0] = 12001
+        end if
+        SetDataEx(bridge[0], "Epson_STK", 4x, 33, 1)
+        GetError(err)
+        ioError = err
+        if err <> 0 then
+            bridge[4] = 3
+        else
+            if data[5] >= 12001 and data[5] <= 12999 then
+                if data[5] <> bridge[1] then
+                    bridge[2] = 0
+                    bridge[1] = data[5]
+                else
+                    if bridge[2] < 10 then
+                        bridge[2] = bridge[2] + 1
+                    end if
+                end if
+                if bridge[2] < 10 then
+                    link = 1
+                end if
+            end if
+            if link == 0 then
+                bridge[4] = 4
+            end if
+        end if
+    end if
+end if
+
+if link == 1 then
+    state = data[2]
+    if pending <> 0 then
+        if data[3] == pending then
+            pending = 0
+            bridge[3] = 0
+            commandDiag = 2
+        else
+            bridge[3] = bridge[3] + 1
+            if bridge[3] >= 12 then
+                pending = 0
+                bridge[3] = 0
+                commandDiag = 5
+            end if
+        end if
+    end if
+
+    // Reconnect needs a fresh press after a live scan. STOP always outranks all.
+    if oldLink == 1 then
+        if key[2] then
+            action = 3
+        else
+            if pending == 0 then
+                if key[1] and state == 2 then
+                    action = 2
+                else
+                    if key[3] and (state == 1 or state == 4 or state == 5 or state == 6) then
+                        action = 4
+                    else
+                        if key[0] and (state == 1 or state == 3) then
+                            action = 1
+                        end if
+                    end if
+                end if
+            else
+                if key[0] or key[1] or key[3] then
+                    commandDiag = 6
+                end if
+            end if
+        end if
+    end if
+
+    if action <> 0 then
+        GetDataEx(lastPacket, "Epson_STK", 4x, 32, 1)
+        GetError(err)
+        ioError = err
+        if err <> 0 then
+            commandDiag = 3
+        else
+            seq = 1
+            if lastPacket >= 28011 and lastPacket <= 31994 then
+                seq = (lastPacket - 28000) / 10 + 1
+                if seq > 399 then
+                    seq = 1
+                end if
+            end if
+            packet = 28000 + seq * 10 + action
+            SetDataEx(packet, "Epson_STK", 4x, 32, 1)
+            GetError(err)
+            ioError = err
+            if err == 0 then
+                pending = packet
+                bridge[3] = 0
+                bridge[5] = packet
+                commandDiag = 1
+            else
+                commandDiag = 4
+            end if
+        end if
+    end if
+    viewState = state
+    if pending == 0 then
+        enable[0] = (state == 1 or state == 3)
+        enable[1] = (state == 2)
+        enable[3] = (state == 1 or state == 4 or state == 5 or state == 6)
+    end if
+    enable[2] = true
+else
+    // Never resend a pending or queued command automatically after loss.
+    pending = 0
+    bridge[3] = 0
+    bridge[2] = 10
+end if
+
+SetData(link, "Local HMI", LW, 130, 1)
+SetData(pending, "Local HMI", LW, 131, 1)
+SetData(data[0], "Local HMI", LW, 132, 16)
+SetData(bridge[0], "Local HMI", LW, 150, 6)
+SetData(ioError, "Local HMI", LW, 156, 1)
+SetData(commandDiag, "Local HMI", LW, 159, 1)
+SetData(viewState, "Local HMI", LW, 160, 1)
+SetData(enable[0], "Local HMI", LB, 110, 4)
+end macro_command

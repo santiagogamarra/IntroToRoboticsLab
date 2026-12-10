@@ -1,0 +1,19 @@
+﻿Sentido;SPEL+;EBPro_base_1;PDU_base_0;Local_HMI;Contenido
+HMI a Epson;InW(32);4x32;31;LW155;"28000 + 10*secuencia + accion; secuencia 1..399; accion 1 Start/Resume, 2 Pause, 3 Stop, 4 Reset"
+HMI a Epson;InW(33);4x33;32;LW150;Heartbeat cambiante 12001..12999
+Epson a HMI;OutW(32);3x32;31;LW132;Firma: 24522
+Epson a HMI;OutW(33);3x33;32;LW133;Version: 100
+Epson a HMI;OutW(34);3x34;33;LW134;Estado: 1..7
+Epson a HMI;OutW(35);3x35;34;LW135;"Ack: Ultimo paquete procesado; no implica aceptacion"
+Epson a HMI;OutW(36);3x36;35;LW136;Resultado: Codigo de resultado de la ultima orden
+Epson a HMI;OutW(37);3x37;36;LW137;Eco: Heartbeat recibido del HMI
+Epson a HMI;OutW(38);3x38;37;LW138;Tokens: Tokens colocados y retirada completada
+Epson a HMI;OutW(39);3x39;38;LW139;Blocks: Bloques colocados y retirada completada
+Epson a HMI;OutW(40);3x40;39;LW140;Error: Numero de error SPEL+
+Epson a HMI;OutW(41);3x41;40;LW141;Modo: 0 Logico / 1 Fisico
+Epson a HMI;OutW(42);3x42;41;LW142;Stock inicial: Pares realmente cargados
+Epson a HMI;OutW(43);3x43;42;LW143;Piezas: Tokens + bloques colocados
+Epson a HMI;OutW(44);3x44;43;LW144;Etapa: 0/10/20/30/40/50/60
+Epson a HMI;OutW(45);3x45;44;LW145;"Tiempo: Decimas de segundo; incluye pausas, saturacion 3276.7 s"
+Epson a HMI;OutW(46);3x46;45;LW146;Pares a ejecutar: Todos o 1 en STK_InfeedPairTest
+Epson a HMI;OutW(47);3x47;46;LW147;Chequeo: Diagnostico de pose/Local/destino

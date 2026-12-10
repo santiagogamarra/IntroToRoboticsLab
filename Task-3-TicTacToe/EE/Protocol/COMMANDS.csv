@@ -1,0 +1,14 @@
+﻿Code,Meaning
+1,"Play display cell 1: row 1, column 1"
+2,"Play display cell 2: row 1, column 2"
+3,"Play display cell 3: row 1, column 3"
+4,"Play display cell 4: row 2, column 1"
+5,"Play display cell 5: row 2, column 2"
+6,"Play display cell 6: row 2, column 3"
+7,"Play display cell 7: row 3, column 1"
+8,"Play display cell 8: row 3, column 2"
+9,"Play display cell 9: row 3, column 3"
+10,Start logic session
+11,Start physical session
+20,Collect pieces
+90,End empty session and park

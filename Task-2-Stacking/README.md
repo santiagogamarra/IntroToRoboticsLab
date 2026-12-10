@@ -1,6 +1,6 @@
 # Task 2 · Stacking
 
-[All tasks](../README.md)
+[All tasks](../README.md) · [Robot videos](Videos/README.md) · [Simulation](Simulation/README.md) · [HMI demos](HMI-Demos/README.md)
 
 The robot alternates a block and a round token on a single stack. It computes the pick height from the remaining stock and the placement height from the pieces already on the tower.
 

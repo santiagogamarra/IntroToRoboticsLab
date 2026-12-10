@@ -1,6 +1,6 @@
 # Task 3 · Robotic Tic-Tac-Toe
 
-[All tasks](../README.md) · [Simulation](Simulation/README.md) · [EE](EE/README.md) · [ME](ME/README.md) · [Validation](Results/README.md)
+[All tasks](../README.md) · [Robot videos](Videos/README.md) · [Simulation](Simulation/README.md) · [HMI demos](HMI-Demos/README.md) · [EE](EE/README.md) · [ME](ME/README.md) · [Validation](Results/README.md)
 
 Two players select squares on a **3 × 3 board**. The Epson robot places a block for X or a round token for O. The controller validates the move, executes one pick-and-place cycle, updates the board and checks for a win or draw. **Collect Pieces** returns all played pieces to their original positions. **End Session** closes an empty session.
 
